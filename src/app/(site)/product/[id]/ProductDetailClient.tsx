@@ -142,13 +142,8 @@ export default function ProductDetailClient({ product, relatedProducts, flashSal
   };
 
   const getProductImages = (prod: Product) => {
-    if (prod.images && prod.images.length >= 4) return prod.images;
-    return [
-      prod.image,
-      'https://images.unsplash.com/photo-1581591524425-c7e0978865fc?w=800&q=80',
-      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80',
-      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80',
-    ];
+    const images = [prod.image, ...(prod.images ?? [])].filter(Boolean);
+    return Array.from(new Set(images));
   };
 
   const productImages = getProductImages(product);
@@ -244,6 +239,7 @@ export default function ProductDetailClient({ product, relatedProducts, flashSal
               </div>
 
               {/* Thumbnails - Desktop */}
+              {productImages.length > 1 && (
               <div className="hidden lg:block space-x-10 sticky top-12 self-start">
                 {productImages.map((image, index) => (
                   <button
@@ -264,8 +260,10 @@ export default function ProductDetailClient({ product, relatedProducts, flashSal
                   </button>
                 ))}
               </div>
+              )}
 
               {/* Thumbnails - Mobile */}
+              {productImages.length > 1 && (
               <div className="grid grid-cols-4 gap-2 lg:hidden">
                 {productImages.map((image, index) => (
                   <button
@@ -285,6 +283,7 @@ export default function ProductDetailClient({ product, relatedProducts, flashSal
                   </button>
                 ))}
               </div>
+              )}
             </div>
 
             {/* Product Info */}
