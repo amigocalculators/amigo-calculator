@@ -4,9 +4,13 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-export type Slide = { desktopSrc: string; mobileSrc?: string; alt: string; href?: string; fit?: 'cover' | 'contain' };
+// aspect: the image's own native width/height (e.g. '1920/913') — the carousel sizes
+// its height to match whichever slide is active, so each image can show edge-to-edge
+// at its real proportions with no cropping and no letterbox/blur bars.
+export type Slide = { desktopSrc: string; mobileSrc?: string; alt: string; href?: string; fit?: 'cover' | 'contain'; aspect?: string };
 
 const AUTO_SCROLL_MS = 4000;
+const DEFAULT_ASPECT = '1920/913';
 
 const PromoCarousel = ({ slides }: { slides: Slide[] }) => {
   const n = slides.length;
@@ -52,6 +56,7 @@ const PromoCarousel = ({ slides }: { slides: Slide[] }) => {
   }, [withTransition]);
 
   const activeDot = looping ? ((position - 1) % n + n) % n : 0;
+  const activeAspect = slides[activeDot]?.aspect ?? DEFAULT_ASPECT;
 
   const goToDot = (i: number) => {
     setWithTransition(true);
@@ -60,7 +65,8 @@ const PromoCarousel = ({ slides }: { slides: Slide[] }) => {
 
   return (
     <div
-      className="relative w-full overflow-hidden"
+      className="relative w-full overflow-hidden transition-[aspect-ratio] duration-700 ease-out"
+      style={{ aspectRatio: activeAspect }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => (touchStartX.current = e.touches[0].clientX)}
@@ -73,16 +79,16 @@ const PromoCarousel = ({ slides }: { slides: Slide[] }) => {
       }}
     >
       <div
-        className={`flex ${withTransition ? 'transition-transform duration-700 ease-out' : ''}`}
+        className={`flex h-full ${withTransition ? 'transition-transform duration-700 ease-out' : ''}`}
         style={{ transform: `translateX(-${position * 100}%)` }}
         onTransitionEnd={handleTransitionEnd}
       >
         {extended.map((slide, i) => {
           const isPriority = looping ? i >= 1 && i <= n : i === 0;
           return (
-            <a key={`${slide.desktopSrc}-${i}`} href={slide.href} className="w-full shrink-0">
+            <a key={`${slide.desktopSrc}-${i}`} href={slide.href} className="w-full h-full shrink-0">
               {/* Desktop */}
-              <div className="hidden md:block w-full aspect-[1920/913] relative overflow-hidden bg-black">
+              <div className="hidden md:block w-full h-full relative overflow-hidden bg-black">
                 {slide.fit === 'contain' && (
                   <Image
                     src={slide.desktopSrc}
@@ -103,7 +109,7 @@ const PromoCarousel = ({ slides }: { slides: Slide[] }) => {
                 />
               </div>
               {/* Mobile */}
-              <div className="block md:hidden w-full aspect-[1920/913] relative overflow-hidden bg-black">
+              <div className="block md:hidden w-full h-full relative overflow-hidden bg-black">
                 {slide.fit === 'contain' && (
                   <Image
                     src={slide.mobileSrc ?? slide.desktopSrc}

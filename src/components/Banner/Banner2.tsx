@@ -5,8 +5,8 @@ import { ShoppingBag, Truck, Shield, HeadphonesIcon as HeadphoneIcon } from 'luc
 import { Product } from '@/types';
 
 const HERO_SLIDES: Slide[] = [
-  { desktopSrc: '/Image/Banner/writing-pad-wp12-banner.jpg', alt: 'Amigo WP-12 E-Writing Pad — Little Ideas, Bigger Dreams' },
-  { desktopSrc: '/Image/Banner/diwali-banner.jpg', alt: 'Amigo Calculators — Happy Diwali Festive Deals on Writing Pads & Calculators' },
+  { desktopSrc: '/Image/Banner/writing-pad-wp12-banner.jpg', alt: 'Amigo WP-12 E-Writing Pad — Little Ideas, Bigger Dreams', aspect: '8534/3200' },
+  { desktopSrc: '/Image/Banner/diwali-banner.jpg', alt: 'Amigo Calculators — Happy Diwali Festive Deals on Writing Pads & Calculators', aspect: '1920/913' },
 ];
 
 const Banner2 = ({ products }: { products: Product[] }) => {
