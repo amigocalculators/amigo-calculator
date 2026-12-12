@@ -82,7 +82,7 @@ const PromoCarousel = ({ slides }: { slides: Slide[] }) => {
           return (
             <a key={`${slide.desktopSrc}-${i}`} href={slide.href} className="w-full shrink-0">
               {/* Desktop */}
-              <div className="hidden md:block w-full h-[500px] relative overflow-hidden bg-black">
+              <div className="hidden md:block w-full aspect-[1920/913] relative overflow-hidden bg-black">
                 {slide.fit === 'contain' && (
                   <Image
                     src={slide.desktopSrc}
@@ -103,7 +103,7 @@ const PromoCarousel = ({ slides }: { slides: Slide[] }) => {
                 />
               </div>
               {/* Mobile */}
-              <div className="block md:hidden w-full h-[300px] relative overflow-hidden bg-black">
+              <div className="block md:hidden w-full aspect-[1920/913] relative overflow-hidden bg-black">
                 {slide.fit === 'contain' && (
                   <Image
                     src={slide.mobileSrc ?? slide.desktopSrc}

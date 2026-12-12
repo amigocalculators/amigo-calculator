@@ -1,16 +1,13 @@
 import Image from 'next/image';
 import Banner9 from './Banner9';
-// import PromoCarousel, { Slide } from './PromoCarousel';
+import PromoCarousel, { Slide } from './PromoCarousel';
 import { ShoppingBag, Truck, Shield, HeadphonesIcon as HeadphoneIcon } from 'lucide-react';
 import { Product } from '@/types';
 
-// Carousel disabled again — VD-1 slide still wasn't right. Reverted to the single
-// static hero image. To re-enable, restore the import above and swap the block
-// below for: <PromoCarousel slides={HERO_SLIDES} />
-// const HERO_SLIDES: Slide[] = [
-//   { desktopSrc: '/Image/Banner/Home1.jpg', mobileSrc: '/Image/Banner/CONCEPT-7.1.JPLL.jpg', alt: 'Amigo Calculator Banner' },
-//   { desktopSrc: '/Image/Banner/VD-1.jpg', alt: 'Amigo Plus Rakhi Offer — Scientific Calculator for ₹1', fit: 'contain' },
-// ];
+const HERO_SLIDES: Slide[] = [
+  { desktopSrc: '/Image/Banner/writing-pad-wp12-banner.jpg', alt: 'Amigo WP-12 E-Writing Pad — Little Ideas, Bigger Dreams' },
+  { desktopSrc: '/Image/Banner/diwali-banner.jpg', alt: 'Amigo Calculators — Happy Diwali Festive Deals on Writing Pads & Calculators' },
+];
 
 const Banner2 = ({ products }: { products: Product[] }) => {
   return (
@@ -35,15 +32,7 @@ const Banner2 = ({ products }: { products: Product[] }) => {
           priority
         />
         */}
-        <Image
-          src="/Image/Banner/diwali-banner.jpg"
-          alt="Amigo Calculators — Happy Diwali Festive Deals on Writing Pads & Calculators"
-          width={1920}
-          height={913}
-          className="w-full h-auto"
-          unoptimized
-          priority
-        />
+        <PromoCarousel slides={HERO_SLIDES} />
       </div>
 
       <Banner9 products={products} />
